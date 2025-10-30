@@ -1,0 +1,456 @@
+/* ===== BASE STYLES ===== */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* ===== CARD STYLES ===== */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    padding: 1rem 1.5rem;
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body.text-center {
+    padding: 1.5rem;
+}
+
+/* ===== BUTTON STYLES ===== */
+.btn {
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== FORM STYLES ===== */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    padding: 3rem 0;
+}
+
+.learning-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.learning-card .card-body {
+    padding: 2rem;
+}
+
+.learning-card ul {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+}
+
+.learning-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* ===== METRIC CARDS ===== */
+.metric-card {
+    padding: 1.5rem;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.metric-card h3 {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+/* ===== TABLE STYLES ===== */
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+/* ===== MODEL SELECTION STYLES ===== */
+.model-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.model-option {
+    border: 3px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.model-option.active {
+    border-color: #0d6efd;
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.15);
+    transform: translateY(-5px);
+}
+
+.model-option.knn.active {
+    border-color: #198754;
+}
+
+.model-option:not(.active) {
+    opacity: 0.7;
+}
+
+.model-option:not(.active):hover {
+    border-color: #dee2e6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.model-icon {
+    margin-bottom: 1rem;
+}
+
+.model-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.model-description {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.model-checkbox {
+    margin-top: 1rem;
+}
+
+.model-checkbox .form-check-input {
+    transform: scale(1.1);
+}
+
+/* ===== PARAMETER SECTION STYLES ===== */
+#modelParameters {
+    position: relative;
+    min-height: 300px;
+}
+
+.parameter-section {
+    display: none;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-top: 1rem;
+    border-left: 5px solid #0d6efd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.parameter-section.show {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.parameter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.parameter-header h5 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.parameter-header h5 i {
+    color: #0d6efd;
+}
+
+.parameter-info {
+    background: #f8f9fa;
+    border-left: 4px solid #6c757d;
+    padding: 0.75rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-top: 1rem;
+}
+
+.parameter-info i {
+    color: #6c757d;
+}
+
+/* ===== FEATURE & TARGET SELECTION ===== */
+.feature-checkbox, .target-radio {
+    margin-right: 8px;
+}
+
+.form-check.disabled {
+    opacity: 0.5;
+}
+
+/* ===== BADGE STYLES ===== */
+.badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .parameter-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .model-option.active {
+        transform: translateY(-2px);
+    }
+}
+/* Add this to your existing CSS */
+.model-option.knn.active {
+    border-color: #198754;
+    box-shadow: 0 8px 25px rgba(25, 135, 84, 0.15);
+}
+
+
+/* Model Selection Styles */
+.model-option {
+    border: 3px solid #e9ecef;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.model-option.active {
+    border-color: #0d6efd;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.15);
+    transform: translateY(-2px);
+}
+
+.model-option:hover {
+    border-color: #dee2e6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Parameter Section Styles */
+.parameter-section {
+    transition: all 0.3s ease;
+}
+
+.parameter-section .card {
+    border-left: 4px solid #0d6efd;
+}
+
+.parameter-section .card-header {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* KNN Specific Styles */
+.model-option.active#knn_card {
+    border-color: #198754;
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.15);
+}
+
+.parameter-section#knn_params .card {
+    border-left-color: #198754;
+}
+
+/* Form Styles */
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+/* Card Body Padding */
+.card-body {
+    padding: 1.5rem;
+}
+
+
+/* Model Selection Styles - Updated */
+.model-option {
+    border: 3px solid #e9ecef;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.model-option.active {
+    border-color: #0d6efd;
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.15);
+    transform: translateY(-3px);
+}
+
+.model-option.active#knn_card {
+    border-color: #198754;
+    box-shadow: 0 6px 20px rgba(25, 135, 84, 0.15);
+}
+
+.model-option:hover {
+    border-color: #dee2e6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Parameter Section Styles - Updated */
+.parameter-section {
+    transition: all 0.3s ease;
+}
+
+.parameter-section .card {
+    border-left: 4px solid #0d6efd;
+    border-top: 1px solid #dee2e6;
+}
+
+.parameter-section#knn_params .card {
+    border-left-color: #198754;
+}
+
+.parameter-section .card-header {
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Form Control Enhancements */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-select option {
+    padding: 0.5rem;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-left: 4px solid #ffc107;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1f2eb, #a3e4d7);
+    border-left: 4px solid #198754;
+}
+
+/* Button Loading State */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Card Header Improvements */
+.card-header.bg-primary,
+.card-header.bg-success {
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+    .model-option.active {
+        transform: translateY(-1px);
+    }
+    
+    .parameter-section .card-body {
+        padding: 1rem;
+    }
+}

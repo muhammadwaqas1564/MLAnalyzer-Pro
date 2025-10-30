@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-graduation-cap me-2"></i>Supervised Learning Analysis
+                </h2>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('supervised') }}" id="analysisForm">
+                    
+                    <!-- Feature Selection -->
+                    <div class="mb-4">
+                        <h4>Feature Selection</h4>
+                        <p class="text-muted">Select the features to use for training:</p>
+                        <div class="row">
+                            {% for column in analysis.columns %}
+                            <div class="col-md-3 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input feature-checkbox" type="checkbox" 
+                                           name="features" value="{{ column }}" id="feature_{{ loop.index }}">
+                                    <label class="form-check-label" for="feature_{{ loop.index }}">
+                                        {{ column }}
+                                        <small class="text-muted d-block">{{ analysis.dtypes[column] }}</small>
+                                    </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Target Selection -->
+                    <div class="mb-4">
+                        <h4>Target Variable</h4>
+                        <p class="text-muted">Select the target variable for prediction:</p>
+                        <div class="row">
+                            {% for column in analysis.columns %}
+                            <div class="col-md-3 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input target-radio" type="radio" 
+                                           name="target" value="{{ column }}" id="target_{{ loop.index }}"
+                                           {% if loop.index == 1 %}checked{% endif %}>
+                                    <label class="form-check-label" for="target_{{ loop.index }}">
+                                        {{ column }}
+                                        <small class="text-muted d-block">{{ analysis.dtypes[column] }}</small>
+                                    </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Model Selection -->
+                    <div class="mb-4">
+                        <h4>Model Selection & Configuration</h4>
+                        <p class="text-muted">Choose your machine learning model and configure its parameters:</p>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Note:</strong> Both models' parameters are always available. Only the selected model will be used for analysis.
+                        </div>
+
+                        <div class="row">
+                            <!-- Decision Tree Column -->
+                            <div class="col-md-6 mb-4">
+                                <!-- Decision Tree Card -->
+                                <div class="card h-100 model-option active" id="decision_tree_card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-tree fa-3x text-primary mb-3"></i>
+                                        <h5>Decision Tree</h5>
+                                        <p class="text-muted">Tree-based classification with interpretable rules</p>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="model" id="decision_tree" value="decision_tree" checked>
+                                            <label class="form-check-label" for="decision_tree">
+                                                <strong>Use Decision Tree for Analysis</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Decision Tree Parameters -->
+                                <div class="parameter-section mt-3" id="decision_tree_params">
+                                    <div class="card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h6 class="mb-0"><i class="fas fa-cog me-2"></i>Decision Tree Parameters</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12 mb-3">
+                                                    <label for="max_depth" class="form-label">Max Depth</label>
+                                                    <input type="number" class="form-control" id="max_depth" name="max_depth" value="10" min="1" max="50">
+                                                    <div class="form-text">Maximum depth of the decision tree. Higher values may cause overfitting.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="min_samples_split" class="form-label">Min Samples Split</label>
+                                                    <input type="number" class="form-control" id="min_samples_split" name="min_samples_split" value="2" min="2">
+                                                    <div class="form-text">Minimum samples required to split an internal node.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="min_samples_leaf" class="form-label">Min Samples Leaf</label>
+                                                    <input type="number" class="form-control" id="min_samples_leaf" name="min_samples_leaf" value="1" min="1">
+                                                    <div class="form-text">Minimum samples required to be at a leaf node.</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- KNN Column -->
+                            <div class="col-md-6 mb-4">
+                                <!-- KNN Card -->
+                                <div class="card h-100 model-option" id="knn_card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-sitemap fa-3x text-success mb-3"></i>
+                                        <h5>K-Nearest Neighbors</h5>
+                                        <p class="text-muted">Instance-based learning using similarity metrics</p>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="model" id="knn" value="knn">
+                                            <label class="form-check-label" for="knn">
+                                                <strong>Use KNN for Analysis</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- KNN Parameters -->
+                                <div class="parameter-section mt-3" id="knn_params">
+                                    <div class="card">
+                                        <div class="card-header bg-success text-white">
+                                            <h6 class="mb-0"><i class="fas fa-cog me-2"></i>K-Nearest Neighbors Parameters</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12 mb-3">
+                                                    <label for="k_value" class="form-label">K Value (n_neighbors)</label>
+                                                    <input type="number" class="form-control" id="k_value" name="k_value" value="5" min="1" max="20">
+                                                    <div class="form-text">Number of neighbors to use for classification.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="weights" class="form-label">Weights</label>
+                                                    <select class="form-select" id="weights" name="weights">
+                                                        <option value="uniform">Uniform - All points weighted equally</option>
+                                                        <option value="distance">Distance - Weight by inverse distance</option>
+                                                    </select>
+                                                    <div class="form-text">Weight function used in prediction.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="algorithm" class="form-label">Algorithm</label>
+                                                    <select class="form-select" id="algorithm" name="algorithm">
+                                                        <option value="auto">Auto - Choose automatically</option>
+                                                        <option value="ball_tree">Ball Tree - For high dimensional data</option>
+                                                        <option value="kd_tree">KD Tree - For low dimensional data</option>
+                                                        <option value="brute">Brute Force - For small datasets</option>
+                                                    </select>
+                                                    <div class="form-text">Algorithm used to compute nearest neighbors.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="metric" class="form-label">Distance Metric</label>
+                                                    <select class="form-select" id="metric" name="metric">
+                                                        <option value="minkowski">Minkowski - General distance metric</option>
+                                                        <option value="euclidean">Euclidean - Straight-line distance</option>
+                                                        <option value="manhattan">Manhattan - City block distance</option>
+                                                        <option value="chebyshev">Chebyshev - Maximum coordinate difference</option>
+                                                    </select>
+                                                    <div class="form-text">Distance metric for neighbor calculation.</div>
+                                                </div>
+                                                <div class="col-12 mb-3">
+                                                    <label for="p" class="form-label">Power Parameter (p)</label>
+                                                    <input type="number" class="form-control" id="p" name="p" value="2" min="1" max="10">
+                                                    <div class="form-text">Power parameter for Minkowski metric (p=1: Manhattan, p=2: Euclidean).</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selected Model Indicator -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="alert alert-warning" id="selectedModelIndicator">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <strong>Currently Selected:</strong> <span id="selectedModelText">Decision Tree</span>
+                                    <br>
+                                    <small>Only the selected model will be used for analysis. You can configure parameters for both models.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Run Analysis with Selected Model
+                        </button>
+                        <a href="{{ url_for('upload') }}" class="btn btn-outline-secondary ms-2">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Upload
+                        </a>
+                        <a href="{{ url_for('clear_session') }}" class="btn btn-outline-danger ms-2">
+                            <i class="fas fa-trash me-2"></i>Clear Session
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const decisionTreeCard = document.getElementById('decision_tree_card');
+    const knnCard = document.getElementById('knn_card');
+    const decisionTreeRadio = document.getElementById('decision_tree');
+    const knnRadio = document.getElementById('knn');
+    const selectedModelText = document.getElementById('selectedModelText');
+    const selectedModelIndicator = document.getElementById('selectedModelIndicator');
+
+    // Handle switch to Decision Tree
+    function showDecisionTree() {
+        // Update card styles
+        decisionTreeCard.classList.add('active');
+        knnCard.classList.remove('active');
+        
+        // Update radio buttons
+        decisionTreeRadio.checked = true;
+        
+        // Update selected model indicator
+        selectedModelText.textContent = 'Decision Tree';
+        selectedModelIndicator.className = 'alert alert-warning';
+        
+        console.log('Selected Decision Tree for analysis');
+    }
+
+    // Handle switch to KNN
+    function showKNN() {
+        // Update card styles
+        knnCard.classList.add('active');
+        decisionTreeCard.classList.remove('active');
+        
+        // Update radio buttons
+        knnRadio.checked = true;
+        
+        // Update selected model indicator
+        selectedModelText.textContent = 'K-Nearest Neighbors';
+        selectedModelIndicator.className = 'alert alert-success';
+        
+        console.log('Selected KNN for analysis');
+    }
+
+    // Add event listeners to cards
+    decisionTreeCard.addEventListener('click', showDecisionTree);
+    knnCard.addEventListener('click', showKNN);
+
+    // Add event listeners to radio buttons
+    decisionTreeRadio.addEventListener('change', function() {
+        if (this.checked) showDecisionTree();
+    });
+    
+    knnRadio.addEventListener('change', function() {
+        if (this.checked) showKNN();
+    });
+
+    // Form validation
+    const form = document.getElementById('analysisForm');
+    form.addEventListener('submit', function(e) {
+        const selectedFeatures = document.querySelectorAll('.feature-checkbox:checked');
+        const selectedTarget = document.querySelector('.target-radio:checked');
+        
+        if (selectedFeatures.length === 0) {
+            e.preventDefault();
+            alert('Please select at least one feature for training.');
+            return false;
+        }
+
+        if (!selectedTarget) {
+            e.preventDefault();
+            alert('Please select a target variable.');
+            return false;
+        }
+
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Running Analysis...';
+        submitBtn.disabled = true;
+
+        // Re-enable button after 3 seconds if form doesn't submit
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 3000);
+    });
+
+    // Initialize default view
+    showDecisionTree();
+});
+</script>
+{% endblock %}

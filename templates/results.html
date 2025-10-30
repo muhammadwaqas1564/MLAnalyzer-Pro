@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-chart-line me-2"></i>Analysis Results - {{ results.model }}
+            </h2>
+            <div>
+                <a href="{% if learning_type == 'supervised' %}{{ url_for('supervised') }}{% else %}{{ url_for('unsupervised') }}{% endif %}" 
+                   class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Analysis
+                </a>
+                <a href="{{ url_for('clear_session') }}" class="btn btn-outline-danger ms-2">
+                    <i class="fas fa-trash me-2"></i>Clear Session
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Used -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Features Used</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-{% if learning_type == 'supervised' %}6{% else %}12{% endif %}">
+                        <strong>Selected Features:</strong>
+                        <div class="mt-2">
+                            {% for feature in features_used %}
+                            <span class="badge bg-primary me-1 mb-1">{{ feature }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% if learning_type == 'supervised' %}
+                    <div class="col-md-6">
+                        <strong>Target Variable:</strong>
+                        <div class="mt-2">
+                            <span class="badge bg-success">{{ target_used }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ results.model }} - Performance Metrics</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% if learning_type == 'supervised' %}
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-primary">{{ "%.4f"|format(results.accuracy) }}</h3>
+                            <p class="text-muted">Accuracy</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-success">{{ "%.4f"|format(results.precision) }}</h3>
+                            <p class="text-muted">Precision</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-info">{{ "%.4f"|format(results.recall) }}</h3>
+                            <p class="text-muted">Recall</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-warning">{{ "%.4f"|format(results.f1_score) }}</h3>
+                            <p class="text-muted">F1 Score</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-primary">{{ "%.4f"|format(results.silhouette_score) if results.silhouette_score is not none else 'N/A' }}</h3>
+                            <p class="text-muted">Silhouette Score</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-success">{{ results.n_clusters }}</h3>
+                            <p class="text-muted">Number of Clusters</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-info">{{ "%.4f"|format(results.training_time) }}s</h3>
+                            <p class="text-muted">Training Time</p>
+                        </div>
+                    </div>
+                    {% if results.n_noise is defined %}
+                    <div class="col-md-3 text-center">
+                        <div class="metric-card">
+                            <h3 class="text-warning">{{ results.n_noise }}</h3>
+                            <p class="text-muted">Noise Points</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                </div>
+
+                <!-- Parameters Used -->
+                <div class="mt-4">
+                    <h5>Parameters Used:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <tbody>
+                                {% for param, value in results.parameters.items() %}
+                                <tr>
+                                    <th style="width: 30%">{{ param.replace('_', ' ').title() }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Classification Report for Supervised Learning -->
+                {% if learning_type == 'supervised' and results.classification_report %}
+                <div class="mt-4">
+                    <h5>Detailed Classification Report:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1-Score</th>
+                                    <th>Support</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for class_name, metrics in results.classification_report.items() %}
+                                {% if class_name not in ['accuracy', 'macro avg', 'weighted avg'] %}
+                                <tr>
+                                    <td><strong>{{ class_name }}</strong></td>
+                                    <td>{{ "%.4f"|format(metrics.precision) }}</td>
+                                    <td>{{ "%.4f"|format(metrics.recall) }}</td>
+                                    <td>{{ "%.4f"|format(metrics['f1-score']) }}</td>
+                                    <td>{{ metrics.support }}</td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Visualization Plots -->
+        {% if plots %}
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Visualizations</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for plot in plots %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">{{ plot.title }}</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <img src="data:image/png;base64,{{ plot.image }}" 
+                                     class="img-fluid" 
+                                     alt="{{ plot.title }}"
+                                     style="max-height: 400px; width: auto;">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

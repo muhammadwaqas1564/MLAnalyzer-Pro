@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="hero-section">
+            <h1 class="display-4 mb-4">Machine Learning Analysis Platform</h1>
+            <p class="lead mb-5">Select a learning approach to analyze your data with advanced machine learning models</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card learning-card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Supervised Learning</h3>
+                            <p class="card-text">Train models with labeled data for classification tasks</p>
+                            <ul class="text-start">
+                                <li>Decision Tree Classifier</li>
+                                <li>K-Nearest Neighbors</li>
+                                <li>Performance metrics analysis</li>
+                            </ul>
+                            <a href="{{ url_for('supervised') }}" class="btn btn-primary btn-lg">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card learning-card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-project-diagram fa-3x text-success mb-3"></i>
+                            <h3 class="card-title">Unsupervised Learning</h3>
+                            <p class="card-text">Discover patterns and groupings in unlabeled data</p>
+                            <ul class="text-start">
+                                <li>K-Means Clustering</li>
+                                <li>DBSCAN Clustering</li>
+                                <li>Cluster analysis and visualization</li>
+                            </ul>
+                            <a href="{{ url_for('unsupervised') }}" class="btn btn-success btn-lg">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
